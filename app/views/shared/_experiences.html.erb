@@ -1,0 +1,60 @@
+    <!-- Experience Section -->
+    <section id="experience" class="py-20 px-4 sm:px-6 lg:px-8 bg-gray-50 dark:bg-gray-900">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-4">Parcours professionnel</h2>
+            <div class="w-20 h-1 bg-gradient-to-r from-primary to-purple-600 mx-auto mb-12"></div>
+
+            <!-- Timeline -->
+            <div class="relative timeline-line">
+                <% @experiences.each_with_index do |exp, index| %>
+                    <div class="mb-12 md:flex md:justify-between md:items-center <%= 'md:flex-row-reverse' if index.odd? %>">
+                    <div class="md:w-5/12 <%= index.odd? ? 'md:text-left md:pl-8' : 'md:text-right md:pr-8' %>">
+                        <div class="mb-4 md:mb-0">
+                        <h3 class="text-xl font-bold"><%= exp.title %></h3>
+                        <p class="text-primary dark:text-blue-400 font-semibold"><%= exp.company %></p>
+                        <p class="text-sm text-gray-500 dark:text-gray-400"><%= exp.start_date %> - <%= exp.end_date %></p>
+                        </div>
+                    </div>
+
+                    <div class="hidden md:flex md:w-2/12 justify-center">
+                        <div class="w-8 h-8 bg-primary rounded-full border-4 border-white dark:border-dark shadow-lg flex items-center justify-center">
+                        <div class="w-3 h-3 bg-white rounded-full"></div>
+                        </div>
+                    </div>
+
+                    <div class="md:w-5/12 <%= index.odd? ? 'md:pr-8' : 'md:pl-8' %> mt-4 md:mt-0">
+                        <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md">
+                        <p class="text-gray-600 dark:text-gray-400">
+                            <%= exp.description %>
+                        </p>
+                        </div>
+                    </div>
+                    </div>
+                <% end %>
+            </div>
+
+            <!-- Formation Section -->
+            <div class="mt-20">
+            <h3 class="text-2xl md:text-3xl font-bold text-center mb-8">Formation académique</h3>
+
+            <div class="grid md:grid-cols-2 gap-6">
+                <% @educations.each do |edu| %>
+                <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow">
+                    <div class="flex items-start gap-4">
+                    <div
+                        class="w-12 h-12 <%= edu.degree.include?('BAC') ? 'bg-orange-500 to-amber-600' : edu.degree.include?('Licence') ? 'bg-green-500 to-teal-600' : 'bg-gradient-to-br from-primary to-purple-600' %> rounded-lg flex items-center justify-center text-white text-xl flex-shrink-0">
+                        🎓
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-lg"><%= edu.degree %></h4>
+                        <p class="text-primary dark:text-blue-400"><%= edu.school %></p>
+                        <p class="text-sm text-gray-500"><%= edu.start_year %> - <%= edu.end_year %></p>
+                    </div>
+                    </div>
+                </div>
+                <% end %>
+            </div>
+            </div>
+
+        </div>
+    </section>

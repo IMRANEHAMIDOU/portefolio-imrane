@@ -1,0 +1,37 @@
+<section id="projects" class="py-20 px-4 sm:px-6 lg:px-8">
+  <div class="max-w-7xl mx-auto">
+    <h2 class="text-3xl md:text-4xl font-bold text-center mb-4">Projets réalisés</h2>
+    <div class="w-20 h-1 bg-gradient-to-r from-primary to-purple-600 mx-auto mb-12"></div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <% projects.each do |project| %>
+        <div class="bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-lg card-hover">
+          <div class="h-48 bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center text-white text-6xl">
+            <%= project.image_url %>
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold mb-2"><%= project.title %></h3>
+            <p class="text-gray-600 dark:text-gray-400 mb-4"><%= project.description %></p>
+
+            <% if project.stack.present? %>
+              <div class="flex flex-wrap gap-2 mb-4">
+                <% project.stack.split(',').each do |tech| %>
+                  <span class="px-3 py-1 bg-gray-100 dark:bg-gray-900 text-gray-800 dark:text-gray-200 rounded-full text-xs"><%= tech.strip %></span>
+                <% end %>
+              </div>
+            <% end %>
+
+            <% if project.link.present? %>
+              <div class="flex gap-2">
+                <a href="<%= project.link %>"
+                   class="flex-1 text-center py-2 bg-primary hover:bg-blue-700 text-white rounded-lg transition-colors text-sm">
+                  Détails
+                </a>
+              </div>
+            <% end %>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</section>
